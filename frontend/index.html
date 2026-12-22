@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Flock — Order with your hostel. Pay ₹0 delivery.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            swiggy: {
+              orange: "#FC8019",
+              dark: "#E56B00",
+              soft: "#FFF3E8",
+              border: "#FFD7B5",
+              ink: "#1C1C1C",
+              slate: "#535665",
+              muted: "#7E808C",
+              canvas: "#F5F6FA",
+              green: "#1BA672",
+              greenSoft: "#E9F9F2",
+              ops: "#161922",
+              opsCard: "#1F2433",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            soft: "0 2px 14px rgba(28, 28, 28, 0.05), 0 1px 2px rgba(28, 28, 28, 0.03)",
+            card: "0 8px 24px rgba(28, 28, 28, 0.07), 0 2px 6px rgba(28, 28, 28, 0.03)",
+            active: "0 0 0 2px #FC8019, 0 10px 26px rgba(252, 128, 25, 0.16)",
+            float: "0 14px 36px rgba(28, 28, 28, 0.22)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background-color: #f5f6fa;
+      color: #1c1c1c;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    }
+    /* Authentic FSSAI Veg / Non-Veg marker */
+    .diet-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+    }
+    .diet-mark::after {
+      content: "";
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+    .diet-mark.nonveg::after {
+      width: 0;
+      height: 0;
+      border-radius: 0;
+      background: transparent;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 7px solid currentColor;
+    }
+    /* Smooth subtle scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.26s ease-out both;
+    }
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s ease-out both;
+    }
+    @keyframes slideUpBar {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 24px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .animate-cart-bar {
+      animation: slideUpBar 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .animate-drawer-in {
+      animation: slideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Global Toast -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[80] space-y-2 pointer-events-none max-w-sm w-full px-2 sm:px-0"></div>
+
+  <!-- =================================================================== -->
+  <!-- SCREEN 1: ROLE-BASED LOGIN GATEWAY                                  -->
+  <!-- =================================================================== -->
+  <section id="screen-login" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-gradient-to-br from-[#FFF6EE] via-white to-[#F5F6FA]">
+    <div class="max-w-5xl w-full bg-white rounded-[28px] shadow-card border border-gray-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12 animate-fade-up">
+      <!-- Left Editorial Hero -->
+      <div class="lg:col-span-6 relative bg-gradient-to-br from-swiggy-orange via-[#F47216] to-[#D95B00] text-white p-8 sm:p-10 flex flex-col justify-between overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-black/10 pointer-events-none"></div>
+
+        <div class="relative space-y-6">
+          <!-- Brand -->
+          <div class="inline-flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-white text-swiggy-orange flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                <circle cx="12" cy="9" r="2.7" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-2xl tracking-tight leading-none block">Swiggy Flock</span>
+              <span class="text-[11px] font-medium text-white/85">Campus Gate-Drop Edition</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight">
+              Order with your hostel.<br />Pay ₹0 delivery.
+            </h1>
+            <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-md">
+              Join scheduled hostel gate-drops for dinner, late-night cravings, and study snacks. When 4 hostelmates order in the same slot, delivery &amp; platform fees drop straight to zero.
+            </p>
+          </div>
+        </div>
+
+        <!-- Value Highlights -->
+        <div class="relative grid grid-cols-3 gap-3 mt-10 pt-6 border-t border-white/20">
+          <div>
+            <p class="font-display font-extrabold text-xl sm:text-2xl">₹0</p>
+            <p class="text-[11px] text-white/85 font-medium mt-0.5">Delivery at 4+ students</p>
+          </div>
+          <div>
+            <p class="font-display font-extrabold text-xl sm:text-2xl">3 Slots</p>
+            <p class="text-[11px] text-white/85 font-medium mt-0.5">Every single night</p>
+          </div>
+          <div>
+            <p class="font-display font-extrabold text-xl sm:text-2xl">5+</p>
+            <p class="text-[11px] text-white/85 font-medium mt-0.5">Partner campuses</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Tabbed Login Form -->
+      <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-swiggy-orange mb-1">Welcome to Swiggy Flock</p>
+          <h2 class="font-display font-extrabold text-2xl text-swiggy-ink">Sign in to continue</h2>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-gray-100 border border-gray-200/70 mb-6" role="tablist">
+          <button
+            id="login-tab-student"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="h-10 rounded-xl text-sm font-bold transition bg-white text-swiggy-ink shadow-sm"
+          >
+            Student Login
+          </button>
+          <button
+            id="login-tab-ops"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="h-10 rounded-xl text-sm font-semibold transition text-swiggy-slate hover:text-swiggy-ink"
+          >
+            Swiggy Ops Login
+          </button>
+        </div>
+
+        <!-- Login Error -->
+        <div id="login-error" class="hidden mb-4 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-700"></div>
+
+        <!-- Student Login Form -->
+        <form id="student-login-form" class="space-y-4">
+          <div>
+            <label for="stu-name" class="block text-xs font-bold text-swiggy-slate mb-1.5">Your Name</label>
+            <input
+              id="stu-name"
+              type="text"
+              placeholder="e.g., Aisha Verma"
+              value="Aisha Verma"
+              required
+              class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 text-sm font-medium text-swiggy-ink placeholder:text-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-swiggy-orange/30 focus:border-swiggy-orange transition"
+            />
+          </div>
+
+          <div>
+            <label for="stu-college" class="block text-xs font-bold text-swiggy-slate mb-1.5">Select College</label>
+            <select
+              id="stu-college"
+              required
+              class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 text-sm font-semibold text-swiggy-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-swiggy-orange/30 focus:border-swiggy-orange transition"
+            >
+              <option value="">Loading campuses...</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="stu-hostel" class="block text-xs font-bold text-swiggy-slate mb-1.5">Hostel Block</label>
+            <select
+              id="stu-hostel"
+              required
+              class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 text-sm font-semibold text-swiggy-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-swiggy-orange/30 focus:border-swiggy-orange transition"
+            >
+              <option value="">Select college first</option>
+            </select>
+          </div>
+
+          <button
+            id="stu-login-btn"
+            type="submit"
+            class="w-full h-12 rounded-xl bg-swiggy-orange hover:bg-swiggy-dark active:scale-[0.99] text-white font-display font-bold text-sm shadow-sm hover:shadow-md transition mt-2"
+          >
+            Enter Campus Flock
+          </button>
+          <p class="text-[11px] text-center text-swiggy-muted">
+            Instant hostel sign-in • No password required for demo
+          </p>
+        </form>
+
+        <!-- Ops Login Form -->
+        <form id="ops-login-form" class="hidden space-y-4">
+          <div>
+            <label for="ops-id" class="block text-xs font-bold text-swiggy-slate mb-1.5">Ops Manager ID</label>
+            <input
+              id="ops-id"
+              type="text"
+              placeholder="OPS-BLR-01"
+              value="OPS-BLR-01"
+              required
+              class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 text-sm font-semibold uppercase tracking-wide text-swiggy-ink placeholder:text-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-swiggy-orange/30 focus:border-swiggy-orange transition"
+            />
+          </div>
+
+          <div>
+            <label for="ops-pin" class="block text-xs font-bold text-swiggy-slate mb-1.5">Security PIN</label>
+            <input
+              id="ops-pin"
+              type="password"
+              placeholder="1234"
+              value="1234"
+              required
+              class="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50/50 text-sm font-semibold tracking-widest text-swiggy-ink placeholder:text-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-swiggy-orange/30 focus:border-swiggy-orange transition"
+            />
+          </div>
+
+          <button
+            id="ops-login-btn"
+            type="submit"
+            class="w-full h-12 rounded-xl bg-swiggy-ops hover:bg-black active:scale-[0.99] text-white font-display font-bold text-sm shadow-sm hover:shadow-md transition mt-2"
+          >
+            Sign In to Ops Console
+          </button>
+
+          <div class="rounded-xl bg-gray-50 border border-gray-200/70 px-3.5 py-2.5 text-[11px] text-swiggy-slate flex items-center justify-between">
+            <span>Demo credentials:</span>
+            <span class="font-mono font-bold text-swiggy-ink">OPS-BLR-01 / 1234</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SCREEN 2: STUDENT APP                                               -->
+  <!-- =================================================================== -->
+  <div id="screen-student" class="hidden min-h-screen flex flex-col">
+    <!-- Sticky Swiggy-Style Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between gap-3 sm:gap-5">
+          <!-- Brand + Location Selector -->
+          <div class="flex items-center gap-3 sm:gap-4 min-w-0 shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-swiggy-orange text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                <circle cx="12" cy="9" r="2.7" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+
+            <button
+              id="open-location-modal"
+              type="button"
+              class="text-left group min-w-0 max-w-[190px] sm:max-w-[260px]"
+              title="Change college or hostel block"
+            >
+              <div class="flex items-center gap-1">
+                <span id="nav-college-name" class="font-display font-extrabold text-sm text-swiggy-ink truncate group-hover:text-swiggy-orange transition">
+                  Campus
+                </span>
+                <svg class="w-4 h-4 text-swiggy-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+              <p id="nav-hostel-name" class="text-[11px] font-medium text-swiggy-muted truncate">
+                Hostel Block
+              </p>
+            </button>
+          </div>
+
+          <!-- Desktop Search Bar -->
+          <div class="hidden md:flex flex-1 max-w-md relative">
+            <svg class="w-4 h-4 text-swiggy-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="dish-search-input"
+              type="search"
+              placeholder="Search biryani, dosa, cold coffee..."
+              class="w-full h-10 pl-10 pr-4 rounded-xl bg-gray-100/90 hover:bg-gray-100 focus:bg-white border border-transparent focus:border-swiggy-orange text-sm text-swiggy-ink placeholder:text-swiggy-muted focus:outline-none focus:ring-2 focus:ring-swiggy-orange/20 transition"
+            />
+          </div>
+
+          <!-- My Orders + Clickable Profile Chip + Logout -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="open-orders-btn"
+              type="button"
+              class="relative h-9 px-3 rounded-xl border border-gray-200 bg-white hover:border-swiggy-orange hover:bg-swiggy-soft text-xs font-bold text-swiggy-ink hover:text-swiggy-dark flex items-center gap-1.5 transition whitespace-nowrap"
+            >
+              <svg class="w-4 h-4 text-swiggy-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span class="hidden sm:inline">My Orders</span>
+              <span
+                id="nav-orders-badge"
+                class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-swiggy-orange text-white text-[10px] font-extrabold inline-flex items-center justify-center leading-none"
+              >0</span>
+            </button>
+
+            <button
+              id="open-profile-btn"
+              type="button"
+              title="Edit student profile"
+              class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-gray-100/90 hover:bg-swiggy-soft border border-gray-200/70 hover:border-swiggy-border transition group"
+            >
+              <div id="nav-student-avatar" class="w-7 h-7 rounded-full bg-swiggy-soft text-swiggy-dark font-display font-extrabold text-xs flex items-center justify-center border border-swiggy-border">
+                A
+              </div>
+              <span id="nav-student-name" class="hidden sm:inline text-xs font-bold text-swiggy-ink group-hover:text-swiggy-dark max-w-[104px] truncate">Student</span>
+              <svg class="w-3.5 h-3.5 text-swiggy-muted group-hover:text-swiggy-orange transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </button>
+
+            <button
+              id="stu-logout-btn"
+              type="button"
+              class="h-9 px-3 rounded-xl border border-gray-200 hover:border-swiggy-border hover:bg-swiggy-soft text-xs font-bold text-swiggy-slate hover:text-swiggy-dark transition whitespace-nowrap"
+            >
+              <span class="hidden md:inline">Logout / Switch Role</span>
+              <span class="md:hidden">Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden pb-3 relative">
+          <svg class="w-4 h-4 text-swiggy-muted absolute left-3.5 top-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="dish-search-mobile"
+            type="search"
+            placeholder="Search biryani, dosa, cold coffee..."
+            class="w-full h-10 pl-10 pr-4 rounded-xl bg-gray-100 border border-transparent focus:bg-white focus:border-swiggy-orange text-sm text-swiggy-ink placeholder:text-swiggy-muted focus:outline-none transition"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-32 space-y-8">
+      <!-- Section 1: Active Gate-Drop Windows -->
+      <section class="space-y-3.5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-extrabold text-xl text-swiggy-ink">Active Gate-Drop Windows</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-swiggy-greenSoft text-swiggy-green border border-emerald-200">
+                ₹0 Delivery at 4+
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-swiggy-muted mt-0.5">
+              Pick a scheduled drop for <span id="windows-hostel-subtitle" class="font-semibold text-swiggy-slate">your hostel gate</span> — solo fee ₹48 drops to FREE for everyone.
+            </p>
+          </div>
+          <button id="show-hostelmates-btn" type="button" class="text-xs font-bold text-swiggy-dark hover:text-swiggy-orange transition">
+            Who's in this slot? →
+          </button>
+        </div>
+
+        <div id="stu-windows-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Section 2: Filter Pills & Dish Grid -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-swiggy-ink">Order for Your Gate Drop</h2>
+            <p id="catalog-count-label" class="text-xs text-swiggy-muted mt-0.5">Showing campus favorites &amp; late-night snacks</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-filter="All" class="cat-pill px-4 py-2 rounded-full text-xs font-bold border transition whitespace-nowrap bg-swiggy-ink text-white border-swiggy-ink shadow-sm">
+              All
+            </button>
+            <button type="button" data-filter="Meals" class="cat-pill px-4 py-2 rounded-full text-xs font-bold border transition whitespace-nowrap bg-white text-swiggy-slate border-gray-200 hover:border-swiggy-orange hover:text-swiggy-dark">
+              Meals
+            </button>
+            <button type="button" data-filter="Instamart" class="cat-pill px-4 py-2 rounded-full text-xs font-bold border transition whitespace-nowrap bg-white text-swiggy-slate border-gray-200 hover:border-swiggy-orange hover:text-swiggy-dark">
+              Instamart Snacks
+            </button>
+            <button id="pill-veg" type="button" class="px-4 py-2 rounded-full text-xs font-bold border transition whitespace-nowrap bg-white text-swiggy-slate border-gray-200 hover:border-swiggy-green hover:text-swiggy-green flex items-center gap-1.5">
+              <span class="diet-mark text-swiggy-green"></span>
+              Veg Only
+            </button>
+            <button id="pill-under150" type="button" class="px-4 py-2 rounded-full text-xs font-bold border transition whitespace-nowrap bg-white text-swiggy-slate border-gray-200 hover:border-swiggy-orange hover:text-swiggy-dark">
+              Under ₹150
+            </button>
+          </div>
+        </div>
+
+        <!-- Dish Grid -->
+        <div id="dish-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Section 3: Weekend Squad Deals (Dineout) -->
+      <section class="space-y-3.5 pt-2">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-swiggy-ink">Weekend Squad Deals</h2>
+            <p class="text-xs sm:text-sm text-swiggy-muted mt-0.5">
+              Stepping out with your wing? Nearby group dining offers on Swiggy Dineout.
+            </p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-swiggy-orange bg-swiggy-soft px-2.5 py-1 rounded-full border border-swiggy-border">
+            Dineout
+          </span>
+        </div>
+
+        <div id="dineout-carousel" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 snap-x">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Cart Bar -->
+    <div id="floating-cart-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-2xl animate-cart-bar">
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="w-full rounded-2xl bg-swiggy-green hover:bg-[#169162] text-white px-5 py-3.5 shadow-float flex items-center justify-between gap-4 transition active:scale-[0.99]"
+      >
+        <div class="text-left">
+          <p id="cart-bar-summary" class="font-display font-extrabold text-sm sm:text-base leading-tight">
+            1 item | ₹150
+          </p>
+          <p id="cart-bar-sub" class="text-[11px] font-medium text-white/90 mt-0.5">
+            Selected slot: 8:30 PM Dinner Drop
+          </p>
+        </div>
+        <span class="font-display font-extrabold text-sm flex items-center gap-1.5 whitespace-nowrap">
+          View Flock Cart
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SCREEN 3: SWIGGY OPS CONSOLE                                        -->
+  <!-- =================================================================== -->
+  <div id="screen-ops" class="hidden min-h-screen flex flex-col bg-[#F3F4F8]">
+    <!-- Dark Executive Ops Header -->
+    <header class="sticky top-0 z-40 bg-swiggy-ops text-white border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-swiggy-orange text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+              <circle cx="12" cy="9" r="2.7" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base tracking-tight truncate">Swiggy Flock</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-swiggy-orange/20 text-swiggy-orange border border-swiggy-orange/40">
+                Ops Console
+              </span>
+            </div>
+            <p id="ops-manager-label" class="text-[11px] text-gray-400 truncate">OPS-BLR-01 • Campus Logistics</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="ops-refresh-btn"
+            type="button"
+            class="h-9 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5 transition"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <button
+            id="ops-logout-btn"
+            type="button"
+            class="h-9 px-3 rounded-xl bg-white text-swiggy-ops hover:bg-gray-100 text-xs font-bold transition whitespace-nowrap"
+          >
+            Logout / Switch Role
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Dark Slate Executive Sidebar -->
+      <aside class="lg:col-span-3 bg-swiggy-ops text-white rounded-2xl p-5 shadow-card space-y-5 lg:sticky lg:top-22">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Campus Filter</p>
+          <select
+            id="ops-college-filter"
+            class="w-full h-11 px-3 rounded-xl bg-swiggy-opsCard border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-swiggy-orange transition"
+          >
+            <option value="all">All Campuses (5)</option>
+          </select>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-white/10">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Live Network Pulse</p>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-300">Active Batches</span>
+            <span id="ops-side-batches" class="font-display font-bold text-white">—</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-300">Ready for 1-Rider</span>
+            <span id="ops-side-unlocked" class="font-display font-bold text-emerald-400">—</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-300">Total Orders</span>
+            <span id="ops-side-orders" class="font-display font-bold text-white">—</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-300">Avg Consolidation</span>
+            <span id="ops-side-ratio" class="font-display font-bold text-swiggy-orange">—</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-swiggy-orange/15 border border-swiggy-orange/30 p-3.5 text-xs text-orange-100 leading-relaxed">
+          <p class="font-bold text-swiggy-orange mb-0.5">Batch Rule</p>
+          Every hostel drop hitting <strong>4+ students</strong> unlocks ₹0 delivery and consolidates riders to a single scheduled gate handover.
+        </div>
+      </aside>
+
+      <!-- Main Analytics Column -->
+      <main class="lg:col-span-9 space-y-6">
+        <!-- Page Title -->
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 class="font-display font-extrabold text-2xl text-swiggy-ink">Campus Batching Overview</h1>
+            <p id="ops-scope-subtitle" class="text-xs sm:text-sm text-swiggy-muted mt-0.5">
+              Live unit economics across all 5 partner campuses tonight.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-swiggy-green bg-swiggy-greenSoft border border-emerald-200 px-3 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-swiggy-green animate-pulse"></span>
+            Live Dispatch Sync
+          </span>
+        </div>
+
+        <!-- Top 4 KPI Cards -->
+        <div id="ops-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Unit Economics Visual -->
+        <section class="bg-white rounded-2xl shadow-soft border border-gray-100 p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-lg text-swiggy-ink">Unit Economics: Solo vs. Flock Batched Cost</h2>
+              <p class="text-xs text-swiggy-muted mt-0.5">
+                Last-mile dispatch cost comparison at ₹48 base solo delivery trip cost.
+              </p>
+            </div>
+            <span id="ops-cost-drop-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-swiggy-greenSoft text-swiggy-green border border-emerald-200">
+              —% lower cost
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Solo Bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span class="font-bold text-swiggy-ink">Solo Delivery Cost</span>
+                <span id="ops-solo-cost-label" class="font-display font-extrabold text-swiggy-slate">₹0 (0 riders)</span>
+              </div>
+              <div class="w-full h-11 rounded-xl bg-gray-100 p-1.5">
+                <div class="h-full w-full rounded-lg bg-gradient-to-r from-[#323646] to-[#565B70] px-4 flex items-center justify-between text-white text-xs font-semibold">
+                  <span>Baseline 1:1 rider dispatch</span>
+                  <span id="ops-solo-bar-tag">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flock Bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span class="font-bold text-swiggy-ink">Flock Batched Delivery Cost</span>
+                <span id="ops-flock-cost-label" class="font-display font-extrabold text-swiggy-green">₹0 (0 riders)</span>
+              </div>
+              <div class="w-full h-11 rounded-xl bg-gray-100 p-1.5 flex items-center gap-3">
+                <div id="ops-flock-bar-fill" class="h-full rounded-lg bg-gradient-to-r from-swiggy-orange to-[#FF9F43] px-4 flex items-center justify-between text-white text-xs font-bold transition-all duration-500 min-w-[100px]" style="width: 38%">
+                  <span class="truncate">Consolidated drops</span>
+                  <span id="ops-flock-bar-tag">—</span>
+                </div>
+                <span id="ops-net-savings-tag" class="text-xs font-extrabold text-swiggy-green whitespace-nowrap">
+                  Save ₹0
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Batch Dispatch Table -->
+        <section class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+          <div class="px-6 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base text-swiggy-ink">Live Batch Dispatch Table</h2>
+              <p class="text-xs text-swiggy-muted mt-0.5">Active hostel gate-drop windows and rider consolidation readiness.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-100 text-[11px] font-bold uppercase tracking-wider text-swiggy-muted">
+                  <th class="px-5 py-3">Hostel Gate Drop</th>
+                  <th class="px-5 py-3">Closes In</th>
+                  <th class="px-5 py-3">Batch Fill Status</th>
+                  <th class="px-5 py-3 text-right">Total GMV</th>
+                  <th class="px-5 py-3 text-right">Rider Ratio</th>
+                </tr>
+              </thead>
+              <tbody id="ops-dispatch-tbody" class="divide-y divide-gray-100 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recent Campus Orders -->
+        <section class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+          <div class="px-6 py-4 border-b border-gray-100">
+            <h2 class="font-display font-bold text-base text-swiggy-ink">Recent Hostel Orders</h2>
+          </div>
+          <div id="ops-recent-orders" class="divide-y divide-gray-100">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODALS: CART, ORDER CONFIRMED, LOCATION SWITCH, HOSTELMATES         -->
+  <!-- =================================================================== -->
+
+  <!-- Cart / Checkout Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full sm:max-w-lg bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float max-h-[90vh] flex flex-col overflow-hidden animate-pop-in">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-swiggy-ink">Your Flock Cart</h3>
+          <p id="cart-modal-location" class="text-xs text-swiggy-muted mt-0.5">Campus • Hostel Block</p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-swiggy-slate transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Selected Drop Window -->
+        <div id="cart-window-card" class="rounded-2xl bg-swiggy-soft border border-swiggy-border p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-swiggy-dark">Selected Gate-Drop Window</p>
+            <p id="cart-window-title" class="font-display font-extrabold text-sm text-swiggy-ink mt-0.5">8:30 PM Dinner Drop</p>
+            <p id="cart-window-status" class="text-xs text-swiggy-slate mt-0.5">3/4 joined</p>
+          </div>
+          <span id="cart-window-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-swiggy-dark border border-swiggy-border whitespace-nowrap">
+            ₹0 Unlock
+          </span>
+        </div>
+
+        <!-- Itemized List -->
+        <div id="cart-items-list" class="divide-y divide-gray-100"></div>
+
+        <!-- Bill Breakdown -->
+        <div class="rounded-2xl bg-gray-50 border border-gray-200/70 p-4 space-y-2.5 text-sm">
+          <p class="font-display font-bold text-xs uppercase tracking-wider text-swiggy-muted">Bill Details</p>
+          <div class="flex items-center justify-between">
+            <span class="text-swiggy-slate">Item Total</span>
+            <span id="bill-subtotal" class="font-semibold text-swiggy-ink">₹0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-swiggy-slate">Delivery &amp; Platform Fee</span>
+            <span id="bill-fee" class="font-bold text-swiggy-green">
+              <span class="line-through text-gray-400 font-medium mr-1">₹48</span>FREE
+            </span>
+          </div>
+          <div class="pt-2.5 border-t border-gray-200 flex items-center justify-between text-base">
+            <span class="font-display font-extrabold text-swiggy-ink">To Pay</span>
+            <span id="bill-total" class="font-display font-extrabold text-swiggy-ink">₹0</span>
+          </div>
+          <div id="bill-savings-row" class="rounded-xl bg-swiggy-greenSoft border border-emerald-200 px-3 py-2 text-xs font-bold text-swiggy-green flex items-center justify-between">
+            <span>Total Flock Savings</span>
+            <span id="bill-savings">₹48</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="px-6 py-4 border-t border-gray-100 bg-white">
+        <button
+          id="place-order-btn"
+          type="button"
+          class="w-full h-12 rounded-xl bg-swiggy-orange hover:bg-swiggy-dark active:scale-[0.99] text-white font-display font-extrabold text-sm shadow-sm hover:shadow-md transition"
+        >
+          Join Flock &amp; Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmed Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-[28px] shadow-float p-7 text-center space-y-5 animate-pop-in">
+      <div class="w-16 h-16 mx-auto rounded-full bg-swiggy-greenSoft text-swiggy-green flex items-center justify-center ring-8 ring-emerald-50">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+
+      <div>
+        <span id="confirm-unlock-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-swiggy-greenSoft text-swiggy-green border border-emerald-200 mb-2">
+          ₹0 Delivery Unlocked!
+        </span>
+        <h3 class="font-display font-extrabold text-2xl text-swiggy-ink">Order Confirmed!</h3>
+        <p id="confirm-order-id" class="text-xs font-mono font-bold text-swiggy-muted mt-1">Order #FLK-000000</p>
+      </div>
+
+      <div class="rounded-2xl bg-gray-50 border border-gray-200/80 p-4 text-left space-y-2 text-xs">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-swiggy-orange mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <div>
+            <p class="font-bold text-swiggy-ink">Pickup Gate Instructions</p>
+            <p id="confirm-gate-text" class="text-swiggy-slate mt-0.5">Collect at your hostel gate drop table.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-gray-200">
+          <span class="text-swiggy-slate">Total Paid</span>
+          <span id="confirm-total-paid" class="font-display font-extrabold text-sm text-swiggy-ink">₹0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-swiggy-slate">Delivery Savings</span>
+          <span id="confirm-savings" class="font-bold text-swiggy-green">₹48 saved</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          id="confirm-track-btn"
+          type="button"
+          class="h-11 rounded-xl bg-swiggy-orange hover:bg-swiggy-dark text-white font-display font-bold text-sm transition"
+        >
+          Track Order
+        </button>
+        <button
+          id="close-confirm-btn"
+          type="button"
+          class="h-11 rounded-xl bg-swiggy-ink hover:bg-black text-white font-display font-bold text-sm transition"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders & Live Tracking Slide-Over Drawer -->
+  <div id="orders-drawer" class="hidden fixed inset-0 z-[65] flex justify-end bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-lg bg-[#F6F7FA] h-full shadow-float flex flex-col animate-drawer-in">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 bg-white border-b border-gray-200/80 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-display font-extrabold text-lg text-swiggy-ink">My Orders</h3>
+            <span id="orders-drawer-active-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-swiggy-soft text-swiggy-dark border border-swiggy-border">
+              0 active
+            </span>
+          </div>
+          <p class="text-xs text-swiggy-muted mt-0.5">Live gate-drop status, history &amp; quick cancellation</p>
+        </div>
+        <button id="close-orders-btn" type="button" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-swiggy-slate transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="orders-drawer-list" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Editable Student Profile Modal -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-[24px] shadow-float p-6 space-y-5 animate-pop-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="profile-modal-avatar" class="w-11 h-11 rounded-full bg-swiggy-soft text-swiggy-dark font-display font-extrabold text-sm flex items-center justify-center border border-swiggy-border">
+            A
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-swiggy-ink leading-tight">Edit Student Profile</h3>
+            <p class="text-xs text-swiggy-muted">Used for hostel gate handover labels</p>
+          </div>
+        </div>
+        <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-swiggy-slate transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="profile-form" class="space-y-3.5">
+        <div>
+          <label for="prof-name" class="block text-xs font-bold text-swiggy-slate mb-1">Full Name</label>
+          <input
+            id="prof-name"
+            type="text"
+            required
+            placeholder="Your name"
+            class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white text-sm font-semibold text-swiggy-ink focus:outline-none focus:ring-2 focus:ring-swiggy-orange/25 focus:border-swiggy-orange transition"
+          />
+        </div>
+
+        <div>
+          <label for="prof-college" class="block text-xs font-bold text-swiggy-slate mb-1">College</label>
+          <select
+            id="prof-college"
+            required
+            class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white text-sm font-semibold text-swiggy-ink focus:outline-none focus:ring-2 focus:ring-swiggy-orange/25 focus:border-swiggy-orange transition"
+          ></select>
+        </div>
+
+        <div>
+          <label for="prof-hostel" class="block text-xs font-bold text-swiggy-slate mb-1">Hostel Block</label>
+          <select
+            id="prof-hostel"
+            required
+            class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white text-sm font-semibold text-swiggy-ink focus:outline-none focus:ring-2 focus:ring-swiggy-orange/25 focus:border-swiggy-orange transition"
+          ></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="prof-room" class="block text-xs font-bold text-swiggy-slate mb-1">Room Number</label>
+            <input
+              id="prof-room"
+              type="text"
+              placeholder="e.g., G-104"
+              class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white text-sm font-semibold text-swiggy-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-swiggy-orange/25 focus:border-swiggy-orange transition"
+            />
+          </div>
+          <div>
+            <label for="prof-phone" class="block text-xs font-bold text-swiggy-slate mb-1">Phone Number</label>
+            <input
+              id="prof-phone"
+              type="tel"
+              placeholder="98765 43210"
+              class="w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white text-sm font-semibold text-swiggy-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-swiggy-orange/25 focus:border-swiggy-orange transition"
+            />
+          </div>
+        </div>
+
+        <button
+          id="save-profile-btn"
+          type="submit"
+          class="w-full h-11 rounded-xl bg-swiggy-orange hover:bg-swiggy-dark active:scale-[0.99] text-white font-display font-bold text-sm shadow-sm transition mt-1"
+        >
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Location Change Modal -->
+  <div id="location-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-[24px] shadow-float p-6 space-y-4 animate-pop-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-swiggy-ink">Change Drop Location</h3>
+        <button id="close-location-btn" type="button" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-swiggy-slate">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="loc-college" class="block text-xs font-bold text-swiggy-slate mb-1">College</label>
+          <select id="loc-college" class="w-full h-11 px-3 rounded-xl border border-gray-200 text-sm font-semibold text-swiggy-ink focus:outline-none focus:border-swiggy-orange"></select>
+        </div>
+        <div>
+          <label for="loc-hostel" class="block text-xs font-bold text-swiggy-slate mb-1">Hostel Block</label>
+          <select id="loc-hostel" class="w-full h-11 px-3 rounded-xl border border-gray-200 text-sm font-semibold text-swiggy-ink focus:outline-none focus:border-swiggy-orange"></select>
+        </div>
+      </div>
+      <button id="save-location-btn" type="button" class="w-full h-11 rounded-xl bg-swiggy-orange hover:bg-swiggy-dark text-white font-display font-bold text-sm transition">
+        Update Campus Gate
+      </button>
+    </div>
+  </div>
+
+  <!-- Hostelmates in Window Modal -->
+  <div id="mates-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-[24px] shadow-float p-6 space-y-4 animate-pop-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="mates-modal-title" class="font-display font-extrabold text-lg text-swiggy-ink">Hostelmates in Slot</h3>
+          <p id="mates-modal-sub" class="text-xs text-swiggy-muted mt-0.5">Live orders locked in this drop</p>
+        </div>
+        <button id="close-mates-btn" type="button" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-swiggy-slate">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="mates-modal-list" class="divide-y divide-gray-100 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
